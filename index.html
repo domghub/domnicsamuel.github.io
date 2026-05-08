@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domnic Samuel | Cloud Support Engineer</title>
+
+<!-- Security Headers -->
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; form-action https://formspree.io; img-src 'self' data:; connect-src https://formspree.io;">
+
+<!-- SEO -->
+<meta name="description" content="Domnic Samuel — Cloud Support Engineer with 7+ years at Akamai Technologies, specialising in CDN, API Security, and Observability.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Domnic Samuel | Cloud Support Engineer">
+<meta property="og:description" content="7+ years at Akamai. CDN, API Security, Observability, and enterprise customer advocacy.">
+<meta property="og:type" content="website">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080C10;
+    --bg2: #0D1117;
+    --bg3: #111820;
+    --blue: #4A9EFF;
+    --blue-dim: #1E3A5F;
+    --blue-bright: #7BBFFF;
+    --white: #EEF2F7;
+    --muted: #7A8899;
+    --accent: #00D4AA;
+    --card: #0F1923;
+    --border: #1A2535;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--blue);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 60px;
+    background: rgba(8,12,16,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--white);
+  }
+  .nav-logo span { color: var(--blue); }
+  .nav-links { display: flex; gap: 36px; }
+  .nav-links a {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(74,158,255,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,212,170,0.04) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 70%);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-dim);
+    border: 1px solid rgba(74,158,255,0.3);
+    padding: 6px 16px; border-radius: 100px;
+    font-size: 0.72rem; color: var(--blue-bright);
+    letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+    margin-bottom: 32px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    font-weight: 900; line-height: 1.0;
+    letter-spacing: -0.02em; margin-bottom: 24px;
+    opacity: 0; animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero h1 .name-blue { color: var(--blue); }
+  .hero-sub {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--muted); font-weight: 300; line-height: 1.7;
+    max-width: 580px; margin-bottom: 48px;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.04em; text-decoration: none;
+    transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    border: none; cursor: pointer;
+  }
+  .btn-primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); }
+  .btn-primary:hover { background: var(--blue-bright); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(74,158,255,0.3); }
+  .btn-ghost { background: transparent; color: var(--white); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 72px; padding-top: 48px;
+    border-top: 1px solid var(--border);
+    opacity: 0; animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 700;
+    color: var(--blue); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px; }
+
+  /* Sections */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 0.72rem; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.18em;
+    font-weight: 600; margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700; color: var(--white);
+    margin-bottom: 60px; line-height: 1.1;
+  }
+
+  /* About */
+  .about { background: var(--bg2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text { font-size: 1rem; color: var(--muted); line-height: 1.9; }
+  .about-text p { margin-bottom: 20px; }
+  .about-text strong { color: var(--white); }
+  .about-focus {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    padding: 28px; border-radius: 4px; margin-top: 28px;
+    font-size: 0.9rem; color: var(--blue-bright);
+    font-style: italic; line-height: 1.7;
+  }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .skill-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    padding: 20px; border-radius: 6px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .skill-card-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 0.75rem;
+    background: rgba(74,158,255,0.08);
+    border: 1px solid rgba(74,158,255,0.2);
+    color: var(--blue-bright); padding: 4px 10px;
+    border-radius: 100px; font-family: 'DM Mono', monospace;
+  }
+
+  /* Experience */
+  .experience { background: var(--bg); }
+  .timeline { position: relative; padding-left: 28px; border-left: 1px solid var(--border); }
+  .timeline-item {
+    margin-bottom: 60px; position: relative;
+    opacity: 0; transform: translateX(-16px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateX(0); }
+  .timeline-dot {
+    position: absolute; left: -36px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg2); border: 2px solid var(--blue);
+  }
+  .timeline-dot.current { background: var(--blue); box-shadow: 0 0 0 4px rgba(74,158,255,0.15); }
+  .timeline-period { font-size: 0.75rem; color: var(--blue); font-family: 'DM Mono', monospace; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .timeline-role { font-size: 1.25rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .timeline-company { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; }
+  .timeline-points { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .timeline-points li {
+    font-size: 0.9rem; color: var(--muted); line-height: 1.7;
+    padding-left: 16px; position: relative;
+  }
+  .timeline-points li::before { content: '→'; position: absolute; left: 0; color: var(--blue); font-size: 0.8rem; }
+  .timeline-points li strong { color: var(--white); }
+
+  /* Projects */
+  .projects { background: var(--bg2); }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 36px; border-radius: 8px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+  }
+  .project-card:hover { border-color: var(--blue); transform: translateY(-4px); }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon { width: 44px; height: 44px; background: var(--blue-dim); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 20px; }
+  .project-name { font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+  .project-company { font-size: 0.72rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-bottom: 12px; }
+  .project-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+
+  /* Certifications */
+  .certs { background: var(--bg); }
+  .certs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .cert-card {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 24px; border-radius: 8px; transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--blue); }
+  .cert-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .cert-name { font-size: 0.95rem; font-weight: 500; color: var(--white); }
+  .cert-org { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+  /* Contact */
+  .contact { background: var(--bg2); }
+  .contact-inner { max-width: 860px; margin: 0 auto; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .contact-desc { font-size: 1rem; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
+  .contact-desc strong { color: var(--white); }
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 20px; border-radius: 6px;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--border);
+    color: var(--white); transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--blue); color: var(--blue); transform: translateX(4px); }
+  .contact-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* Inquiry Form */
+  .inquiry-form-wrap {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+  }
+  .inquiry-form-title {
+    font-size: 1rem; font-weight: 600; color: var(--white);
+    margin-bottom: 6px;
+  }
+  .inquiry-form-sub {
+    font-size: 0.8rem; color: var(--muted); margin-bottom: 24px; line-height: 1.5;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 0.72rem; font-weight: 600;
+    color: var(--muted); letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(74,158,255,0.1);
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #3A4A5A; }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-group select option { background: var(--bg3); color: var(--white); }
+
+  /* Honeypot */
+  .hp-field { display: none !important; }
+
+  .form-submit {
+    width: 100%;
+    background: var(--blue);
+    color: #fff;
+    border: none; border-radius: 6px;
+    padding: 12px;
+    font-size: 0.88rem; font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    margin-top: 4px;
+  }
+  .form-submit:hover { background: var(--blue-bright); transform: translateY(-1px); }
+  .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 24px 0;
+  }
+  .form-success .success-icon { font-size: 2.5rem; margin-bottom: 12px; }
+  .form-success p { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .form-success strong { color: var(--accent); }
+
+  .form-error-msg {
+    display: none;
+    background: rgba(255,80,80,0.1);
+    border: 1px solid rgba(255,80,80,0.3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: #FF8080;
+    margin-top: 12px;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--bg); border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding: 100px 24px 60px; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .about-grid, .skills-grid, .projects-grid, .certs-grid, .contact-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">Domnic <span>Samuel</span></div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Open to new opportunities</div>
+    <h1>Domnic<br><span class="name-blue">Samuel.</span></h1>
+    <p class="hero-sub">
+      <strong>Cloud Support Engineer</strong> with 7+ years building trust at the intersection of
+      CDN, API Security, and Observability. Specialist in <strong>enterprise customer advocacy</strong>
+      and <strong>API Security (Noname/Akamai)</strong>.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn btn-primary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        View Experience
+      </a>
+      <a href="https://www.linkedin.com/in/domnicsamuel/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">LinkedIn Profile</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">P1 Incidents / Qtr</div>
+      </div>
+      <div>
+        <div class="stat-num">80%</div>
+        <div class="stat-label">Downtime Reduction</div>
+      </div>
+      <div>
+        <div class="stat-num">0</div>
+        <div class="stat-label">SLA Breaches</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">Cloud, Security &<br>Customer Success.</div>
+  <div class="about-grid">
+    <div>
+      <div class="about-text">
+        <p>
+          I am a <strong>Cloud Support Engineer at Akamai Technologies</strong> in Bengaluru, currently serving as
+          Weekend SPOC for Finserv and Security verticals. My work sits at the intersection of
+          technical depth and customer advocacy.
+        </p>
+        <p>
+          I have operated as a de facto Technical Account Manager for enterprise accounts — managing
+          cross-functional teams (MCO, NOCC, SOCC, IAT), leading high-severity incident bridges, and
+          delivering proactive communication to stakeholders from developers all the way to executive level.
+        </p>
+        <p>
+          Beyond operations, I have worked closely with the <strong>Noname (Akamai API Security)</strong> team on
+          pre-sales solutioning and post-sales onboarding, covering API discovery, runtime threat
+          protection, and API posture management for enterprise accounts.
+        </p>
+        <div class="about-focus">
+          "My focus: Proactive Problem Prevention, Customer Advocacy, and Continuous Service Improvement."
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-card-title">Protocols and Security</div>
+          <div class="skill-tags">
+            <span class="tag">HTTP/DNS</span>
+            <span class="tag">TCP/IP</span>
+            <span class="tag">OAuth 2.0</span>
+            <span class="tag">OIDC</span>
+            <span class="tag">SAML</span>
+            <span class="tag">OWASP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">API and Security</div>
+          <div class="skill-tags">
+            <span class="tag">Noname</span>
+            <span class="tag">WAF</span>
+            <span class="tag">App&API Protector</span>
+            <span class="tag">API Discovery</span>
+            <span class="tag">BMP</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">Observability</div>
+          <div class="skill-tags">
+            <span class="tag">Grafana</span>
+            <span class="tag">WSA</span>
+            <span class="tag">HDX</span>
+            <span class="tag">Anomaly Detection</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-card-title">ITSM and Cloud</div>
+          <div class="skill-tags">
+            <span class="tag">ServiceNow</span>
+            <span class="tag">Salesforce</span>
+            <span class="tag">BMC Remedy</span>
+            <span class="tag">Akamai Ion</span>
+            <span class="tag">AMD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="section-label">Career</div>
+  <div class="section-title">Experience.</div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="timeline-period">Apr 2024 — Present</div>
+      <div class="timeline-role">Cloud Support Engineer</div>
+      <div class="timeline-company">Akamai Technologies · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Weekend SPOC for <strong>Finserv and Security verticals</strong>, managing MCO, NOCC, SOCC, and IAT teams with <strong>zero SLA breaches</strong> across all engagements.</li>
+        <li>Collaborated with the <strong>Noname (Akamai API Security)</strong> team on pre-sales solutioning and post-sales onboarding covering API discovery, runtime threat protection, and posture management for enterprise customers.</li>
+        <li>Event Primary Engineer for <strong>JioHotstar, SonyLiv, Twitch, and Liberty Global</strong> live broadcasts, maintaining 100% delivery uptime throughout.</li>
+        <li>Leveraged <strong>Grafana, WSA, and HDX</strong> for proactive traffic anomaly detection, reducing mean time to detect for critical events significantly.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2021 — Mar 2024</div>
+      <div class="timeline-role">Cloud Support Engineer Associate</div>
+      <div class="timeline-company">Akamai Technologies · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Managed <strong>200+ high-severity incidents per quarter</strong> with consistent SLA adherence across Finserv and Media verticals.</li>
+        <li>Reduced <strong>Web Services downtime by 80%</strong> through systematic Root Cause Analysis and proactive reliability improvements.</li>
+        <li>Delivered internal training on <strong>MWM and observability tooling</strong> for new hires, improving team-wide resolution efficiency.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jul 2020 — Oct 2021</div>
+      <div class="timeline-role">Technical Solutions Engineer</div>
+      <div class="timeline-company">Akamai Technologies · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Managed content compliance per <strong>Legal/SecLaw and DMCA</strong> standards within Akamai Control Center, maintaining a 30-minute SLA.</li>
+        <li>Reduced recurring incidents by designing and implementing <strong>preventive monitoring workflows</strong> across the platform.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jun 2018 — Jun 2020</div>
+      <div class="timeline-role">Technical Support Engineer — Level 2</div>
+      <div class="timeline-company">DXC Technology · Bengaluru</div>
+      <ul class="timeline-points">
+        <li>Enterprise support for <strong>Cisco AnyConnect VPN and RSA SecurID Token</strong> for global enterprise users.</li>
+        <li>Collaborated with US-based Incident Management teams on high-priority escalations via ServiceNow.</li>
+        <li>Awarded <strong>"Mr. FIXIT"</strong> for highest ticket resolution count across three consecutive months in 2020.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="section-label">Work</div>
+  <div class="section-title">Key Projects.</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-icon">📊</div>
+      <div class="project-company">Akamai Technologies</div>
+      <div class="project-name">PRISM for EWM</div>
+      <div class="project-desc">
+        Implemented Grafana for real-time traffic anomaly detection across enterprise web monitoring operations.
+        Reduced incident response times and enabled proactive resolution before customer impact, applying a
+        TAM-style engagement model to observability.
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-icon">⚡</div>
+      <div class="project-company">Akamai Technologies</div>
+      <div class="project-name">Autoshift for MCO</div>
+      <div class="project-desc">
+        Automated global shift handover reports, enhancing cross-team visibility into operational metrics
+        and enabling data-driven decision-making across geographies. Reduced handover time and improved
+        continuity across time zones.
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="certs" id="certifications">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications.</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <div class="cert-name">API Security Fundamentals</div>
+        <div class="cert-org">APIsec University</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📋</div>
+      <div>
+        <div class="cert-name">ITIL® Foundation</div>
+        <div class="cert-org">LinkedIn Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🛡️</div>
+      <div>
+        <div class="cert-name">OWASP Top 10 — Web and API</div>
+        <div class="cert-org">Self-paced and Internal Workshops</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎤</div>
+      <div>
+        <div class="cert-name">Executive Presence and Communication</div>
+        <div class="cert-org">LinkedIn Learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Get In Touch</div>
+    <div class="section-title">Let's Connect.</div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-desc">
+          Open to new opportunities in <strong>Technical Account Management, Cloud Support, and API Security</strong>.
+          Based in Bengaluru and available for domestic and regional roles.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:domtomy8.ds@gmail.com" class="contact-link">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+            domtomy8.ds@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/domnicsamuel/" target="_blank" rel="noopener noreferrer" class="contact-link">
+            <svg fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            linkedin.com/in/domnicsamuel
+          </a>
+        </div>
+      </div>
+
+      <!-- Inquiry Form (Formspree) -->
+      <div class="inquiry-form-wrap">
+        <div class="inquiry-form-title">Have a question or opportunity?</div>
+        <div class="inquiry-form-sub">Fill this in and it goes straight to Domnic's inbox.</div>
+
+        <form id="inquiryForm" novalidate>
+          <!-- Honeypot anti-spam field -->
+          <div class="hp-field" aria-hidden="true">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label for="inq-name">Your Name</label>
+            <input type="text" id="inq-name" name="name" placeholder="Jane Smith" maxlength="100" required>
+          </div>
+          <div class="form-group">
+            <label for="inq-email">Work Email</label>
+            <input type="email" id="inq-email" name="email" placeholder="jane@company.com" maxlength="150" required>
+          </div>
+          <div class="form-group">
+            <label for="inq-type">Enquiry Type</label>
+            <select id="inq-type" name="enquiry_type" required>
+              <option value="" disabled selected>Select a reason</option>
+              <option value="Job Opportunity">Job Opportunity</option>
+              <option value="Collaboration">Collaboration</option>
+              <option value="Referral">Referral</option>
+              <option value="General">General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inq-msg">Message</label>
+            <textarea id="inq-msg" name="message" placeholder="Tell me a bit about the role or what you have in mind..." maxlength="800" required></textarea>
+          </div>
+          <button type="submit" class="form-submit" id="submitBtn">Send Message</button>
+          <div class="form-error-msg" id="formError">Something went wrong. Please email directly at domtomy8.ds@gmail.com</div>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">✅</div>
+          <p>Message received! <strong>Domnic will get back to you soon.</strong><br>
+          Usually within 24 hours on working days.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Domnic Samuel · Bengaluru, India</div>
+  <div>Cloud Support Engineer · API Security · TAM</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.width = '6px'; cursor.style.height = '6px'; ring.style.width = '52px'; ring.style.height = '52px'; });
+    el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; ring.style.width = '36px'; ring.style.height = '36px'; });
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // Active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => { a.style.color = a.getAttribute('href') === '#' + current ? 'var(--blue)' : ''; });
+  });
+
+  // Secure input sanitizer
+  function sanitize(str) {
+    return String(str).replace(/[<>"'`]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#x27;','`':'&#x60;'}[c]));
+  }
+
+  // Contact form — Formspree
+  const form = document.getElementById('inquiryForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const formSuccess = document.getElementById('formSuccess');
+  const formError = document.getElementById('formError');
+
+  // Email validation
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    formError.style.display = 'none';
+
+    // Honeypot check
+    if (form.querySelector('[name="_gotcha"]').value !== '') return;
+
+    const name = sanitize(document.getElementById('inq-name').value.trim());
+    const email = document.getElementById('inq-email').value.trim();
+    const type = sanitize(document.getElementById('inq-type').value);
+    const message = sanitize(document.getElementById('inq-msg').value.trim());
+
+    if (!name || !email || !type || !message) {
+      formError.textContent = 'Please fill in all fields before submitting.';
+      formError.style.display = 'block'; return;
+    }
+    if (!isValidEmail(email)) {
+      formError.textContent = 'Please enter a valid email address.';
+      formError.style.display = 'block'; return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+      // IMPORTANT: Replace YOUR_FORM_ID below with your actual Formspree form ID
+      const res = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, email, enquiry_type: type, message })
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        formSuccess.style.display = 'block';
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Message';
+      formError.textContent = 'Something went wrong. Please email directly at domtomy8.ds@gmail.com';
+      formError.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
